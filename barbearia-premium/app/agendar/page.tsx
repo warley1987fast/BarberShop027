@@ -1,0 +1,4 @@
+import BookingForm from '@/components/BookingForm'
+import Header from '@/components/Header'
+import { createServerSupabase } from '@/lib/supabase-server'
+export default async function Page(){ const supabase=createServerSupabase(); const [{data:services},{data:barbers},{data:hours},{data:settings}] = await Promise.all([supabase.from('services').select('*').eq('active',true).order('display_order'), supabase.from('barbers').select('*').eq('active',true), supabase.from('business_hours').select('*'), supabase.from('site_settings').select('*').limit(1).maybeSingle()]); return <><Header businessName={settings?.business_name}/><main className="min-h-screen bg-barber-gradient px-4 py-10"><div className="mx-auto max-w-7xl"><BookingForm services={services||[]} barbers={barbers||[]} businessHours={hours||[]}/></div></main></> }
